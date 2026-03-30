@@ -44,6 +44,9 @@ function! s:render_chunks(state, chunks) abort
   let l:cmdheight = wilder#renderer#get_cmdheight()
   if a:state.cmdheight != l:cmdheight
     let l:row = &lines - l:cmdheight - 1
+    if !empty(&winborder) && &winborder !=# "none"
+      let l:row = l:row - 2
+    endif
     call a:state.api.move(l:row, 0, 1, &columns)
     let a:state.cmdheight = l:cmdheight
   endif
@@ -82,6 +85,9 @@ function! s:pre_hook(state, ctx) abort
 
   let l:cmdheight = wilder#renderer#get_cmdheight()
   let l:row = &lines - l:cmdheight - 1
+  if !empty(&winborder) && &winborder !=# "none"
+    let l:row = l:row - 2
+  endif
   call a:state.api.move(l:row, 0, 1, &columns)
 
   for l:Component in a:state.left + a:state.right
