@@ -863,7 +863,11 @@ function! s:get_position(ctx, pos, dimensions) abort
   endif
 
   let l:cmdheight = wilder#renderer#get_cmdheight()
+
   let l:row = &lines - l:cmdheight - a:dimensions.height
+  if !empty(&winborder) && &winborder !=# "none"
+    let l:row = l:row - 2
+  endif
 
   return [l:row, l:col]
 endfunction
